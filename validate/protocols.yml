@@ -1,0 +1,28 @@
+r1:
+  ospf_neighbors: [2.2.2.2]
+  ospf_auth: [Ethernet0/1]
+  lldp_neighbors: {Et0/1: r2}
+r2:
+  ospf_neighbors: [1.1.1.1, 3.3.3.3, 4.4.4.4]
+  ospf_auth: [Ethernet0/1, Ethernet0/2, Ethernet0/3]
+  lldp_neighbors: {Et0/1: r1, Et0/2: r3, Et0/3: r4}
+  bgp_neighbors: [10.0.24.2]
+r3:
+  ospf_neighbors: [2.2.2.2]
+  ospf_auth: [Ethernet0/1]
+  lldp_neighbors: {Et0/1: r2, Et0/2: sw1}
+  dhcp_pools: [VLAN10, VLAN20]
+r4:
+  ospf_neighbors: [2.2.2.2]
+  ospf_auth: [Ethernet0/1]
+  lldp_neighbors: {Et0/1: r2, Et0/2: sw2}
+  bgp_neighbors: [10.0.24.1]
+  dhcp_pools: [VLAN30, VLAN40]
+sw1:
+  vlans: {10: USERS, 20: SERVERS}
+  trunks: [Et0/1]
+  lldp_neighbors: {Et0/1: r3}
+sw2:
+  vlans: {30: GUESTS, 40: PRINTERS}
+  trunks: [Et0/1]
+  lldp_neighbors: {Et0/1: r4}

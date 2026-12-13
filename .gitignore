@@ -1,0 +1,12 @@
+# Cisco IOL binaries are licensed and must not be published
+*.bin
+*.iol
+# containerlab lab directory (contains generated SSH keys and TLS certs)
+clab-*/
+# runtime output
+reports/*.json
+reports/*.log
+reports/*.txt
+__pycache__/
+*.pyc
+.DS_Store

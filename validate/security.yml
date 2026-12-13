@@ -1,0 +1,27 @@
+# Security controls (ISO/IEC 27002:2022 subset, same 10 checks as the
+# Ansible compliance work). Used by BOTH Salt (check_security.py) and
+# Ansible (security_check.yml), so both tools check exactly the same thing.
+# 'command' is optional; the default is 'show running-config'.
+devices: [r1, r2, r3, r4, sw1, sw2]
+controls:
+  - name: password_encryption
+    pattern: '^service password-encryption'
+  - name: aaa_new_model
+    pattern: '^aaa new-model'
+  - name: snmpv3
+    pattern: '^snmp-server group \S+ v3 (priv|auth)'
+  - name: logging_buffered
+    pattern: '^logging buffered'
+  - name: exec_timeout
+    pattern: '^ exec-timeout [1-9]'
+  - name: ssh_v2
+    command: show ip ssh
+    pattern: 'SSH Enabled - version 2\.0'
+  - name: vty_ssh_only
+    pattern: '^ transport input ssh\s*$'
+  - name: ntp_server
+    pattern: '^ntp server '
+  - name: syslog_host
+    pattern: '^logging host '
+  - name: config_archive
+    pattern: '^archive'

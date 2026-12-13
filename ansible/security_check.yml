@@ -1,0 +1,28 @@
+# Same 10 security controls as Salt's check_security.py.
+# The controls are read from the SAME file: /srv/salt/validate/security.yml
+- name: Security compliance check (ISO/IEC 27002 subset)
+  hosts: cisco
+  gather_facts: false
+  vars_files:
+    - /srv/salt/validate/security.yml
+  vars:
+    cmds: "{{ controls | map(attribute='command', default='show running-config') | unique | sort | list }}"
+  tasks:
+    - name: Run the show commands
+      cisco.ios.ios_command:
+        commands: "{{ cmds }}"
+      register: rc
+
+    - name: Check every control with a regex
+      ansible.builtin.set_fact:
+        results: "{{ results | default({}) | combine({item.name: (rc.stdout[cmds.index(item.command | default('show running-config'))] is regex(item.pattern, multiline=True))}) }}"
+      loop: "{{ controls }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    - name: Report
+      vars:
+        passed: "{{ results | dict2items | selectattr('value') | list | length }}"
+        failed: "{{ results | dict2items | rejectattr('value') | map(attribute='key') | list }}"
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ passed }}/{{ controls | length }} ({{ (passed | int * 100 / (controls | length)) | round(1) }}%) failed={{ failed }}"

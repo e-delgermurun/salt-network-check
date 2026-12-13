@@ -1,0 +1,6 @@
+- get_facts:
+    hostname: sw2
+- get_interfaces:
+    Ethernet0/1: {is_enabled: true, is_up: true}
+    Ethernet0/2: {is_enabled: true, is_up: true}
+    Ethernet0/3: {is_enabled: true, is_up: true}

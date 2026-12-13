@@ -1,0 +1,57 @@
+name: salt-lab
+mgmt:
+  network: clab
+  ipv4-subnet: 172.20.20.0/24
+topology:
+  nodes:
+    salt:
+      kind: linux
+      image: salt-lab:latest
+      mgmt-ipv4: 172.20.20.10
+      binds:
+        - pillar:/srv/pillar
+        - salt/proxy:/etc/salt/proxy
+        - validate:/srv/salt/validate
+        - scripts:/opt/scripts
+        - reports:/opt/reports
+        - salt/master:/etc/salt/master
+        - salt/_runners:/srv/salt/_runners
+        - ansible:/opt/ansible
+    r1:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:17.18.02
+      mgmt-ipv4: 172.20.20.11
+      startup-config: configs/r1.partial.cfg
+    r2:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:17.18.02
+      mgmt-ipv4: 172.20.20.12
+      startup-config: configs/r2.partial.cfg
+    r3:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:17.18.02
+      mgmt-ipv4: 172.20.20.13
+      startup-config: configs/r3.partial.cfg
+    sw1:
+      kind: cisco_iol
+      type: L2
+      image: vrnetlab/cisco_iol:l2-17.18.02
+      mgmt-ipv4: 172.20.20.14
+      startup-config: configs/sw1.partial.cfg
+    r4:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:17.18.02
+      mgmt-ipv4: 172.20.20.15
+      startup-config: configs/r4.partial.cfg
+    sw2:
+      kind: cisco_iol
+      type: L2
+      image: vrnetlab/cisco_iol:l2-17.18.02
+      mgmt-ipv4: 172.20.20.16
+      startup-config: configs/sw2.partial.cfg
+  links:
+    - endpoints: ["r1:Ethernet0/1", "r2:Ethernet0/1"]
+    - endpoints: ["r2:Ethernet0/2", "r3:Ethernet0/1"]
+    - endpoints: ["r3:Ethernet0/2", "sw1:Ethernet0/1"]
+    - endpoints: ["r2:Ethernet0/3", "r4:Ethernet0/1"]
+    - endpoints: ["r4:Ethernet0/2", "sw2:Ethernet0/1"]

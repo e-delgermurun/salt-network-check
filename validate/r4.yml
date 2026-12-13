@@ -1,0 +1,13 @@
+- get_facts:
+    hostname: r4
+- get_interfaces:
+    Ethernet0/1: {is_enabled: true, is_up: true}
+    Ethernet0/2: {is_enabled: true, is_up: true}
+    Ethernet0/2.30: {is_enabled: true, is_up: true}
+    Ethernet0/2.40: {is_enabled: true, is_up: true}
+    Loopback0: {is_enabled: true, is_up: true}
+- get_interfaces_ip:
+    Ethernet0/1: {ipv4: {10.0.24.2: {prefix_length: 30}}}
+    Ethernet0/2.30: {ipv4: {192.168.30.1: {prefix_length: 24}}}
+    Ethernet0/2.40: {ipv4: {192.168.40.1: {prefix_length: 24}}}
+    Loopback0: {ipv4: {4.4.4.4: {prefix_length: 32}}}

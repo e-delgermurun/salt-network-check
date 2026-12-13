@@ -1,0 +1,15 @@
+all:
+  children:
+    cisco:
+      hosts:
+        r1:  {ansible_host: 172.20.20.11}
+        r2:  {ansible_host: 172.20.20.12}
+        r3:  {ansible_host: 172.20.20.13}
+        r4:  {ansible_host: 172.20.20.15}
+        sw1: {ansible_host: 172.20.20.14}
+        sw2: {ansible_host: 172.20.20.16}
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.ios.ios
+        ansible_user: admin
+        ansible_password: admin

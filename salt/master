@@ -1,0 +1,6 @@
+runner_dirs:
+  - /srv/salt/_runners
+schedule:
+  netcheck:
+    function: netcheck.run
+    minutes: 2
