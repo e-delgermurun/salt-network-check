@@ -35,7 +35,7 @@
 | `scripts/apply_protocols.sh` | Протоколын тохиргоог бүх төхөөрөмжид хэрэгжүүлэх |
 | `scripts/bench.sh` | Salt ба Ansible-ийн хугацааг хэмжих |
 | `ansible/` | Ansible inventory, тохиргоо, `security_check.yml` playbook |
-| `Dockerfile` | Salt 3006 + NAPALM контейнерийн image |
+| `Dockerfile` | Salt 3006 + NAPALM + Ansible контейнерийн image |
 
 ## Ажиллуулах
 
